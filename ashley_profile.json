@@ -1,0 +1,142 @@
+{
+  "profile": {
+    "name": "Charles Ashley",
+    "username": "charlieashleyai",
+    "email": "charles@hubautomation.io",
+    "company": "Hub Automation",
+    "role": "Founder / AI Operations Architect",
+    "hardware": {
+      "development_machine": "MacBook Pro",
+      "production_server": "Mac Mini (192.168.1.100, Apple Silicon)"
+    }
+  },
+
+  "life_story_key_points": {
+    "summary": "Charles Ashley is the creator of ATLAS Mission Control, an autonomous AI operations center. He is building a one-person AI-powered business leveraging multiple AI agents to multiply his productivity by 10x, operating from a Mac Mini as a 24/7 production server with a MacBook Pro for development.",
+    "milestones": [
+      "Founded Hub Automation (hubautomation.io) - an AI automation business",
+      "Designed and built ATLAS (Autonomous Task & Learning Automation System) from scratch",
+      "Created a production-grade React dashboard with 46 views and Apple-inspired design",
+      "Architected an 8-agent AI system: 6 marketing agents + 1 autonomous builder + 1 self-healing doctor agent",
+      "Integrated local LLMs (Qwen 2.5 Coder 32B, DeepSeek R1 14B, Llama 3.3 70B, CodeLlama 34B) for 80% API cost reduction",
+      "Developed the MOON (Marketing Operations Orchestration Network) zero-failure testing framework",
+      "Built a Goal -> Project -> Task autonomous execution pipeline",
+      "Implemented advanced AI memory systems (Mem0 + Qdrant + MCP Memory Keeper) with semantic, episodic, and procedural memory",
+      "Transitioning from MacBook Pro development to Mac Mini production deployment for 24/7 autonomous operations"
+    ],
+    "technical_identity": [
+      "Full-stack developer (React, Vite, Tailwind, Flask, Python, Node.js)",
+      "AI systems architect specializing in multi-agent orchestration",
+      "Self-taught builder with deep knowledge of LLMs, embeddings, and vector databases",
+      "Advocates for local-first AI operations with data sovereignty"
+    ]
+  },
+
+  "business_goals": {
+    "primary_objectives": [
+      {
+        "goal": "Reduce API costs by 80%",
+        "strategy": "Using local LLMs (Qwen 2.5 Coder 32B, DeepSeek R1 14B, Llama 3.3 70B) as fallbacks to cloud APIs"
+      },
+      {
+        "goal": "24/7 Autonomous Operations",
+        "strategy": "Builder agent working continuously on Goal -> Project -> Task pipeline without human intervention"
+      },
+      {
+        "goal": "Production Stability",
+        "strategy": "Rock-solid system with 99.9% uptime for marketing operations, self-healing via Doctor Agent"
+      },
+      {
+        "goal": "Scalability",
+        "strategy": "Support 6+ specialized marketing agents running concurrent campaigns"
+      },
+      {
+        "goal": "Data Sovereignty",
+        "strategy": "All AI operations and data stored locally, zero cloud dependency for sensitive work"
+      }
+    ],
+    "business_impact": [
+      "Revenue generation through autonomous marketing agents (leads, content, campaigns)",
+      "10x productivity multiplier (1 human + 6 AI agents)",
+      "Innovation speed: Builder agent ships features while you sleep",
+      "Competitive advantage: cutting-edge autonomous AI system unavailable to competitors"
+    ],
+    "short_term_goals_week_1": [
+      "All 8 agents operational 24/7",
+      "ATLAS dashboard accessible from MacBook Pro",
+      "Builder completes first autonomous task",
+      "Zero service crashes for 48 hours"
+    ],
+    "medium_term_goals_month_1": [
+      "Builder ships 10+ features autonomously",
+      "Marketing agents generate 100+ leads",
+      "API costs reduced by 60% via local LLM usage",
+      "99% uptime achieved"
+    ],
+    "long_term_goals_quarter_1": [
+      "Builder ships 50+ features",
+      "Revenue from marketing campaigns exceeds operating costs",
+      "80% API cost reduction achieved",
+      "System handles 1000+ tasks per month"
+    ],
+    "future_vision": [
+      "Multi-agent collaboration with shared context via Mem0",
+      "Graph-based memory system (Cognee integration)",
+      "Predictive analytics for failures, improvements, and campaign performance",
+      "Voice interface for ATLAS dashboard",
+      "Mobile monitoring app (iOS/Android) with push notifications"
+    ]
+  },
+
+  "personal_goals": {
+    "inferred_from_project": [
+      "Build a self-sustaining AI-powered business that operates autonomously",
+      "Leverage AI to achieve 10x output capacity as a solo operator",
+      "Create cutting-edge technology unavailable to competitors",
+      "Ship features 24/7 without being personally present",
+      "Achieve financial independence through autonomous marketing and lead generation",
+      "Pioneer the future of AI-powered business operations",
+      "Maintain full data ownership and sovereignty over all operations"
+    ]
+  },
+
+  "system_overview": {
+    "project_name": "ATLAS Mission Control",
+    "full_name": "Autonomous Task & Learning Automation System",
+    "tagline": "Autonomous AI Operations Center with 24/7 Builder Agent, Multi-Agent Marketing Automation, and Local LLM Integration",
+    "tech_stack": {
+      "frontend": "React + Vite + Tailwind CSS (Apple-inspired design, 46 views)",
+      "backend": "Flask (Python) - 4 microservices on ports 8765-8768",
+      "database": "SQLite (projects/tasks) + Qdrant (vector memory)",
+      "ai_models_cloud": ["GPT-4o", "GPT-4o-mini", "OpenAI text-embedding-3-small"],
+      "ai_models_local": ["Qwen 2.5 Coder 32B", "DeepSeek R1 14B", "Llama 3.3 70B", "CodeLlama 34B"],
+      "local_llm_interface": "Open WebUI (port 3000)",
+      "memory": "Mem0 + MCP Memory Keeper (semantic, episodic, procedural)",
+      "testing": "MOON (Marketing Operations Orchestration Network)",
+      "process_manager": "PM2",
+      "browser_automation": "Playwright (3 concurrent workspaces)"
+    },
+    "agents": [
+      {"id": "agent_e5294862", "name": "Strategy Director", "role": "Marketing strategy, competitive intelligence, ROI optimization"},
+      {"id": "agent_f986a7dc", "name": "SEO Research Analyst", "role": "Keyword research, SERP analysis, competitor monitoring"},
+      {"id": "agent_892e2110", "name": "SEO Content Writer", "role": "SEO-optimized content creation"},
+      {"id": "agent_a2110b7f", "name": "Compliance QA", "role": "Content quality & compliance verification"},
+      {"id": "agent_6c1bd4e2", "name": "Social Media Manager", "role": "Platform-specific social media content"},
+      {"id": "agent_8f3c92d1", "name": "Email Campaign Manager", "role": "Email marketing with A/B testing"},
+      {"id": "builder::agent_c5be849a", "name": "Mission Control Builder", "role": "24/7 autonomous development"},
+      {"id": "doctor_agent", "name": "Doctor Agent (R2D2)", "role": "System health monitoring & auto-healing"}
+    ]
+  },
+
+  "metadata": {
+    "generated_date": "2026-03-14",
+    "source_files": [
+      "MAC_MINI_ATLAS_DEPLOYMENT_PROMPT.md",
+      "README.md",
+      "create-atlas-github-repo.sh",
+      "go-to-the-moon.sh",
+      ".git/config"
+    ],
+    "note": "This profile was compiled from project documentation found in the ATLAS-Mission-Control repository. No separate personal documents, archives, or additional Ashley-related files were found on this machine beyond the project files."
+  }
+}
