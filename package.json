@@ -1,0 +1,21 @@
+{
+  "name": "hubautomation-webinar-system",
+  "version": "3.0.0",
+  "type": "module",
+  "description": "HubAutomation webinar automation system — HubSpot + Mailchimp + Google Meet",
+  "scripts": {
+    "verify": "node scripts/setup/00-verify-credentials.js",
+    "setup": "node scripts/setup/run-all-setup.js",
+    "test": "node test/run-full-test.js"
+  },
+  "dependencies": {
+    "@mailchimp/mailchimp_marketing": "^3.0.80",
+    "googleapis": "^144.0.0",
+    "@hubspot/api-client": "^11.2.0",
+    "dotenv": "^16.4.5",
+    "commander": "^12.1.0",
+    "winston": "^3.13.0",
+    "csv-parse": "^5.5.6",
+    "nodemailer": "^6.9.14"
+  }
+}
