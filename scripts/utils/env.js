@@ -26,4 +26,28 @@ export function getEnv(key, defaultValue = '') {
   return process.env[key] || defaultValue;
 }
 
+/**
+ * Wrap an async API call so that in dry-run mode, network errors
+ * return a fallback value instead of crashing the script.
+ * Uses a 3-second timeout to avoid long DNS waits when offline.
+ */
+export async function offlineSafe(asyncFn, fallback, isDryRun) {
+  if (!isDryRun) return asyncFn();
+
+  try {
+    const timeout = new Promise((_, reject) =>
+      setTimeout(() => reject(Object.assign(new Error('Offline timeout'), { code: 'ETIMEDOUT' })), 3000)
+    );
+    return await Promise.race([asyncFn(), timeout]);
+  } catch (err) {
+    const isNetworkError = ['EAI_AGAIN', 'ENOTFOUND', 'ECONNREFUSED', 'ETIMEDOUT', 'ENETUNREACH']
+      .includes(err.code) || err.message?.includes('getaddrinfo');
+    if (isNetworkError) {
+      console.log('  [OFFLINE] No network — assuming empty existing state for dry run');
+      return fallback;
+    }
+    throw err;
+  }
+}
+
 export { vaultPath };

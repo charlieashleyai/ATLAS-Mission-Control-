@@ -10,8 +10,16 @@
 import { loadEnv, requireEnv, getEnv, vaultPath } from '../utils/env.js';
 import logger from '../utils/logger.js';
 import { existsSync } from 'fs';
+import { Command } from 'commander';
 
 loadEnv();
+
+const program = new Command();
+program
+  .option('--dry-run <bool>', 'Validate config without network calls', 'false')
+  .parse();
+
+const dryRun = program.opts().dryRun === 'true';
 
 const results = [];
 let hasError = false;
@@ -169,6 +177,21 @@ async function main() {
     missing.forEach(k => console.log(`  • ${k}`));
     console.log(`\nEdit: ${vaultPath}`);
     process.exit(1);
+  }
+
+  if (dryRun) {
+    console.log('[DRY RUN] Vault loaded. All required env vars present.');
+    console.log('');
+    console.log('Configured values:');
+    console.log(`  Mailchimp server:  ${getEnv('MAILCHIMP_SERVER_PREFIX')}`);
+    console.log(`  Mailchimp audience: ${getEnv('MAILCHIMP_AUDIENCE_ID')}`);
+    console.log(`  Google calendar:   ${getEnv('GOOGLE_CALENDAR_ID')}`);
+    console.log(`  HubSpot portal:    ${getEnv('HUBSPOT_PORTAL_ID')}`);
+    console.log(`  Notify email:      ${getEnv('NOTIFY_EMAIL')}`);
+    console.log('');
+    console.log('Skipping network checks (dry-run mode).');
+    console.log('Run without --dry-run to verify live API connectivity.');
+    process.exit(0);
   }
 
   await checkMailchimpApi();

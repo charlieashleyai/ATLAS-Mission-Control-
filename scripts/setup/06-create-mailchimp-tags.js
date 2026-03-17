@@ -8,7 +8,7 @@
  *   node scripts/setup/06-create-mailchimp-tags.js
  */
 
-import { loadEnv, requireEnv } from '../utils/env.js';
+import { loadEnv, requireEnv, offlineSafe } from '../utils/env.js';
 import { initMailchimp, getTagsList, createTag } from '../utils/mailchimp.js';
 import logger from '../utils/logger.js';
 import { Command } from 'commander';
@@ -44,7 +44,7 @@ async function main() {
   initMailchimp();
 
   // Get existing tags
-  const existing = await getTagsList(audienceId);
+  const existing = await offlineSafe(() => getTagsList(audienceId), { segments: [] }, dryRun);
   const existingNames = new Set(existing.segments?.map(s => s.name) || []);
 
   let created = 0;

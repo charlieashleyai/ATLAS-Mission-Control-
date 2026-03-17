@@ -8,7 +8,7 @@
  *   node scripts/setup/05-create-mailchimp-fields.js
  */
 
-import { loadEnv, requireEnv, getEnv } from '../utils/env.js';
+import { loadEnv, requireEnv, getEnv, offlineSafe } from '../utils/env.js';
 import { initMailchimp, getMergeFields, createMergeField, updateMergeFieldDefault } from '../utils/mailchimp.js';
 import logger from '../utils/logger.js';
 import { Command } from 'commander';
@@ -47,7 +47,7 @@ async function main() {
   initMailchimp();
 
   // Get existing fields
-  const existing = await getMergeFields(audienceId);
+  const existing = await offlineSafe(() => getMergeFields(audienceId), { merge_fields: [] }, dryRun);
   const existingTags = new Set(existing.merge_fields?.map(f => f.tag) || []);
 
   let created = 0;

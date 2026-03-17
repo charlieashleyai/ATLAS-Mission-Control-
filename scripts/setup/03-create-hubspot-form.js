@@ -8,7 +8,7 @@
  *   node scripts/setup/03-create-hubspot-form.js
  */
 
-import { loadEnv, requireEnv } from '../utils/env.js';
+import { loadEnv, requireEnv, offlineSafe } from '../utils/env.js';
 import { initHubspot } from '../utils/hubspot.js';
 import logger from '../utils/logger.js';
 import { Command } from 'commander';
@@ -224,7 +224,11 @@ async function main() {
   // Check for existing form
   let existingForm = null;
   try {
-    const forms = await client.marketing.forms.formsApi.getPage();
+    const forms = await offlineSafe(
+      () => client.marketing.forms.formsApi.getPage(),
+      { results: [] },
+      dryRun
+    );
     existingForm = forms.results?.find(f => f.name === FORM_NAME);
   } catch {
     // Forms API may have different structure — continue to create

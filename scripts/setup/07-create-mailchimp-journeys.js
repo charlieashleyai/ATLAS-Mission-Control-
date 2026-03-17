@@ -12,7 +12,7 @@
  *   node scripts/setup/07-create-mailchimp-journeys.js
  */
 
-import { loadEnv, requireEnv, getEnv } from '../utils/env.js';
+import { loadEnv, requireEnv, getEnv, offlineSafe } from '../utils/env.js';
 import { initMailchimp, getAudience } from '../utils/mailchimp.js';
 import logger from '../utils/logger.js';
 import { Command } from 'commander';
@@ -39,7 +39,7 @@ async function main() {
   initMailchimp();
 
   // Check plan
-  const audience = await getAudience(audienceId);
+  const audience = await offlineSafe(() => getAudience(audienceId), { name: '(offline)' }, dryRun);
   console.log(`Audience: "${audience.name}"`);
   console.log('');
 

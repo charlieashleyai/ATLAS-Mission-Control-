@@ -8,7 +8,7 @@
  *   node scripts/setup/01-create-hubspot-properties.js
  */
 
-import { loadEnv } from '../utils/env.js';
+import { loadEnv, offlineSafe } from '../utils/env.js';
 import { createPropertyGroup, getPropertyGroups, getProperties, createProperty } from '../utils/hubspot.js';
 import logger from '../utils/logger.js';
 import { Command } from 'commander';
@@ -107,7 +107,7 @@ async function main() {
   console.log('');
 
   // Check if property group exists
-  const groups = await getPropertyGroups();
+  const groups = await offlineSafe(() => getPropertyGroups(), { results: [] }, dryRun);
   const groupExists = groups.results?.some(g => g.name === GROUP_NAME);
 
   if (groupExists) {
@@ -120,7 +120,7 @@ async function main() {
   }
 
   // Get existing properties
-  const existing = await getProperties();
+  const existing = await offlineSafe(() => getProperties(), { results: [] }, dryRun);
   const existingNames = new Set(existing.results?.map(p => p.name) || []);
 
   let created = 0;

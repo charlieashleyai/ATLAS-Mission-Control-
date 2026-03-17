@@ -8,7 +8,7 @@
  *   node scripts/setup/02-create-hubspot-pipeline.js
  */
 
-import { loadEnv } from '../utils/env.js';
+import { loadEnv, offlineSafe } from '../utils/env.js';
 import { getPipelines, createPipeline } from '../utils/hubspot.js';
 import logger from '../utils/logger.js';
 import { Command } from 'commander';
@@ -42,7 +42,7 @@ async function main() {
   console.log('');
 
   // Check for existing pipeline
-  const pipelines = await getPipelines();
+  const pipelines = await offlineSafe(() => getPipelines(), { results: [] }, dryRun);
   const existing = pipelines.results?.find(p => p.label === PIPELINE_LABEL);
 
   if (existing) {
