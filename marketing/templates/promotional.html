@@ -1,0 +1,53 @@
+{# Promotional / offer template — rendered into base.html {{ body_content }} #}
+
+<h2>{{ promo_headline }}</h2>
+
+<p>Hi {{ first_name }},</p>
+
+<p>{{ promo_intro }}</p>
+
+<!-- Offer Box -->
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin: 28px 0;">
+  <tr>
+    <td align="center">
+      <table role="presentation" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #4f46e5, #7c3aed); border-radius: 12px; width: 100%; max-width: 480px;">
+        <tr>
+          <td style="padding: 32px; text-align: center;">
+            <p style="font-size: 14px; color: #c4b5fd; text-transform: uppercase; letter-spacing: 1.5px; margin: 0 0 8px 0; font-weight: 600;">{{ offer_label }}</p>
+            <h2 style="font-size: 36px; color: #ffffff; margin: 0 0 8px 0; font-weight: 800;">{{ offer_value }}</h2>
+            <p style="font-size: 15px; color: #e0e7ff; margin: 0 0 24px 0;">{{ offer_description }}</p>
+            <a href="{{ offer_url }}" style="display: inline-block; background-color: #ffffff; color: #4f46e5; font-size: 15px; font-weight: 700; text-decoration: none; padding: 14px 36px; border-radius: 6px;">{{ offer_cta_text }}</a>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+{% if features %}
+<p><strong>What you'll get:</strong></p>
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin: 16px 0;">
+  {% for feature in features %}
+  <tr>
+    <td style="padding: 8px 0; font-size: 15px; color: #555;">
+      &#10003;&nbsp;&nbsp;{{ feature }}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+{% if deadline %}
+<p style="text-align: center; font-size: 14px; color: #ef4444; font-weight: 600; margin-top: 24px;">
+  Offer expires {{ deadline }}. Don't miss out.
+</p>
+{% endif %}
+
+<p>
+  Questions? Reply to this email and we'll help you out.
+</p>
+
+<p>
+  Best,<br>
+  <strong>The {{ company_name }} Team</strong>
+</p>

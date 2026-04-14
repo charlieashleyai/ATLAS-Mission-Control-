@@ -1,0 +1,41 @@
+{# Newsletter template — rendered into base.html {{ body_content }} #}
+
+<h2>{{ newsletter_title }}</h2>
+
+<p>Hi {{ first_name }},</p>
+
+<p>{{ intro_text }}</p>
+
+<!-- Featured Article -->
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin: 24px 0; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden;">
+  <tr>
+    <td style="background-color: #f9fafb; padding: 24px;">
+      <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #4f46e5; margin: 0 0 8px 0; font-weight: 600;">Featured</p>
+      <h3 style="font-size: 18px; color: #1a1a2e; margin: 0 0 8px 0;">{{ featured_title }}</h3>
+      <p style="font-size: 14px; color: #666; margin: 0 0 16px 0; line-height: 1.6;">{{ featured_summary }}</p>
+      <a href="{{ featured_url }}" style="color: #4f46e5; font-size: 14px; font-weight: 600; text-decoration: none;">Read more &rarr;</a>
+    </td>
+  </tr>
+</table>
+
+<!-- Article List -->
+{% for article in articles %}
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 16px;">
+  <tr>
+    <td style="padding: 16px 0; border-bottom: 1px solid #eee;">
+      <h3 style="font-size: 16px; color: #1a1a2e; margin: 0 0 6px 0;">{{ article.title }}</h3>
+      <p style="font-size: 14px; color: #666; margin: 0 0 8px 0; line-height: 1.5;">{{ article.summary }}</p>
+      <a href="{{ article.url }}" style="color: #4f46e5; font-size: 13px; font-weight: 600; text-decoration: none;">Read more &rarr;</a>
+    </td>
+  </tr>
+</table>
+{% endfor %}
+
+<!-- CTA -->
+<div class="cta-wrapper">
+  <a href="{{ cta_url }}" class="cta-button">{{ cta_text }}</a>
+</div>
+
+<p style="font-size: 13px; color: #999; text-align: center;">
+  You're receiving this newsletter because you opted in at {{ company_name }}.
+</p>
