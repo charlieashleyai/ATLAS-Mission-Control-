@@ -1,0 +1,27 @@
+{
+  "name": "ATLAS Launch — Welcome Series #1",
+  "template": "welcome.html",
+  "subject": "Welcome to ATLAS Mission Control!",
+  "target_tags": "launch-list",
+  "vars": {
+    "header_subtitle": "Your AI-powered marketing command center",
+    "dashboard_url": "https://atlas.example.com/dashboard"
+  },
+  "dry_run": true,
+  "_usage": [
+    "Step 1: Import contacts",
+    "  python -m marketing.run_campaign import marketing/sample_data/sample_contacts.csv --tag=launch-list",
+    "",
+    "Step 2: Run hygiene",
+    "  python -m marketing.run_campaign hygiene",
+    "",
+    "Step 3: Preview the email",
+    "  python -m marketing.run_campaign preview welcome.html --var dashboard_url=https://atlas.example.com/dashboard",
+    "",
+    "Step 4: Dry-run the campaign",
+    "  python -m marketing.run_campaign send --name 'ATLAS Launch Welcome' --template welcome.html --subject 'Welcome to ATLAS Mission Control!' --tags launch-list --dry-run",
+    "",
+    "Step 5: Send for real (set SMTP env vars first)",
+    "  python -m marketing.run_campaign send --name 'ATLAS Launch Welcome' --template welcome.html --subject 'Welcome to ATLAS Mission Control!' --tags launch-list"
+  ]
+}
