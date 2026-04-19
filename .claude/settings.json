@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/user/ATLAS-Mission-Control-/.claude/hooks/auto-commit.sh stop",
+            "timeout": 30,
+            "statusMessage": "Auto-committing..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/user/ATLAS-Mission-Control-/.claude/hooks/auto-commit.sh pre-bash",
+            "timeout": 30,
+            "statusMessage": "Checkpointing before risky command..."
+          }
+        ]
+      }
+    ]
+  }
+}
